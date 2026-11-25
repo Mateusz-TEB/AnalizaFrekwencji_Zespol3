@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Matematyka.Core
 {
-    internal class test_jan
+    public class test_jan
     {
         public bool CzyJestParzysta(int liczba)
         {
