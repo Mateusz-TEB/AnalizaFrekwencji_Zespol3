@@ -12,5 +12,21 @@ namespace Matematyka.Core
         {
             return liczba % 2 == 0;
         }
+
+        public string CzyJestDodatnia(int liczba)
+        {
+            if (liczba > 0)
+            {
+                return "Liczba jest dodatnia.";
+            }
+            else if (liczba < 0)
+            {
+                return "Liczba jest ujemna.";
+            }
+            else
+            {
+                return "Liczba jest równa zero.";
+            }
+        }
     }
 }
