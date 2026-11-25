@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Matematyka.Core/Matematyka.Core.csproj" Id="e5631925-49d3-4020-875d-0444adec9ca2" />
+  <Project Path="Matematyka.Tests/Matematyka.Tests.csproj" Id="857a19e1-097e-401f-adb6-8e65d685dc69" />
+  <Project Path="Matematyka.WinForms/Matematyka.WinForms.csproj" Id="1ef24d46-2bc8-43a7-9495-97ac0be732e4" />
+</Solution>
