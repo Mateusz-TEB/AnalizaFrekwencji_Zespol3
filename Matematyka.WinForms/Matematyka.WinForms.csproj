@@ -76,5 +76,11 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Matematyka.Core\Matematyka.Core.csproj">
+      <Project>{e5631925-49d3-4020-875d-0444adec9ca2}</Project>
+      <Name>Matematyka.Core</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
