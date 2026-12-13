@@ -15,6 +15,7 @@
             this.buttonTabelka = new System.Windows.Forms.Button();
             this.buttonFrekwencja = new System.Windows.Forms.Button();
             this.buttonProcentNieobecnosci = new System.Windows.Forms.Button();
+            this.buttonPierwszeLubOstatnie = new System.Windows.Forms.Button();
             this.SuspendLayout();
 
             this.buttonTabelka.Location = new System.Drawing.Point(260, 195);
@@ -35,12 +36,19 @@
             this.buttonProcentNieobecnosci.Text = "Procent nieobecności ucznia";
             this.buttonProcentNieobecnosci.Click += new System.EventHandler(this.ButtonProcentNieobecnosci_Click);
 
+            this.buttonPierwszeLubOstatnie.Location = new System.Drawing.Point(260, 375);
+            this.buttonPierwszeLubOstatnie.Name = "buttonPierwszeLubOstatnie";
+            this.buttonPierwszeLubOstatnie.Size = new System.Drawing.Size(280, 48);
+            this.buttonPierwszeLubOstatnie.Text = "Pierwsze lub ostatnie lekcje";
+            this.buttonPierwszeLubOstatnie.Click += new System.EventHandler(this.ButtonPierwszeLubOstatnie_Click);
+
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
             this.Controls.Add(this.buttonTabelka);
             this.Controls.Add(this.buttonFrekwencja);
             this.Controls.Add(this.buttonProcentNieobecnosci);
+            this.Controls.Add(this.buttonPierwszeLubOstatnie);
             this.Name = "Form1";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Analizator frekwencji";
@@ -50,6 +58,7 @@
         private System.Windows.Forms.Button buttonTabelka;
         private System.Windows.Forms.Button buttonFrekwencja;
         private System.Windows.Forms.Button buttonProcentNieobecnosci;
+        private System.Windows.Forms.Button buttonPierwszeLubOstatnie;
     }
 }
 
