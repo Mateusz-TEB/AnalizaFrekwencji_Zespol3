@@ -1,14 +1,5 @@
-﻿using Matematyka.Core;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System;
 using System.Windows.Forms;
-
 
 namespace Matematyka.WinForms
 {
@@ -19,11 +10,9 @@ namespace Matematyka.WinForms
             InitializeComponent();
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void ButtonTabelka_Click(object sender, EventArgs e)
         {
-            var obiekt = new test_jan();
-            string tekst = obiekt.CzyJestDodatnia(-2);
-            label1.Text = tekst;
+            using (var okno = new FormTabelka()) okno.ShowDialog(this);
         }
     }
 }
