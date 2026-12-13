@@ -287,10 +287,15 @@ namespace Matematyka.Core
 
         private static int WyodrebnijNumerLekcji(string naglowek)
         {
+            Match lekcja = Regex.Match(naglowek, @"lekcj[a-z]*\s*(\d+)", RegexOptions.IgnoreCase);
+            int numer;
+            if (lekcja.Success && Int32.TryParse(lekcja.Groups[1].Value, out numer)) return numer;
+
+            // Obsługa nagłówków bez wyrazu „lekcja”, np. „Poniedziałek 8”.
             MatchCollection matches = Regex.Matches(naglowek, @"\d+");
             if (matches.Count == 0) return 0;
-            int numer;
-            if (Int32.TryParse(matches[matches.Count - 1].Value, out numer)) return numer;
+            if (Int32.TryParse(matches[matches.Count - 1].Value, out numer) && numer >= 1 && numer <= 12)
+                return numer;
             return 0;
         }
     }

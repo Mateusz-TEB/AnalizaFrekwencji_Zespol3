@@ -58,6 +58,12 @@
     <Compile Include="FormFrekwencja.Designer.cs">
       <DependentUpon>FormFrekwencja.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormProcentNieobecnosci.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormProcentNieobecnosci.Designer.cs">
+      <DependentUpon>FormProcentNieobecnosci.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormTabelka.cs">
       <SubType>Form</SubType>
     </Compile>
