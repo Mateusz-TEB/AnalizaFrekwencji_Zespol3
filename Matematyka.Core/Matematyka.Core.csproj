@@ -42,6 +42,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Class1.cs" />
+    <Compile Include="filtr.cs" />
     <Compile Include="frekwencja.cs" />
     <Compile Include="pierwszeLubOstatnie.cs" />
     <Compile Include="procentNieobecnosci.cs" />

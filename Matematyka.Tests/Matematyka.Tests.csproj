@@ -49,6 +49,7 @@
     <Reference Include="System.Core" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="filtr.cs" />
     <Compile Include="frekwencja.cs" />
     <Compile Include="pierwszeLubOstatnie.cs" />
     <Compile Include="procentNieobecnosci.cs" />

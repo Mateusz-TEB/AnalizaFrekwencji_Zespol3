@@ -52,6 +52,12 @@
     <Compile Include="Form1.Designer.cs">
       <DependentUpon>Form1.cs</DependentUpon>
     </Compile>
+    <Compile Include="FormFiltr.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormFiltr.Designer.cs">
+      <DependentUpon>FormFiltr.cs</DependentUpon>
+    </Compile>
     <Compile Include="FormFrekwencja.cs">
       <SubType>Form</SubType>
     </Compile>
