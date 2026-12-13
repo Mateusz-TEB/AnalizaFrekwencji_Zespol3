@@ -1,0 +1,59 @@
+Wychowawca / Pedagog - Analizator frekwencji i zastępstw
+
+„Z naszego e-dziennika mogę wyeksportować plik tekstowy lub CSV z listą nieobecności uczniów w danym miesiącu, ale ten plik jest nieczytelny. Potrzebuję programu, do którego wczytam ten plik, a on pokaże mi w tabeli uczniów z najgorszą frekwencją, policzy procent nieobecności i wskaże, w który dzień tygodnia klasa najczęściej opuszcza pierwsze lub ostatnie lekcje."
+
+• Plik CSV z e-dziennika ma polskie znaki i czasem puste wiersze na końcu albo nagłówki podsumowujące – program nie może wywalić błędu przy wczytywaniu takiego pliku.
+
+• Muszę widzieć nie tylko ogólny procent frekwencji ucznia, ale konkretne wskazanie, w który dzień tygodnia i na której godzinie lekcyjnej (np. 1. lub 8. lekcja) ma najwięcej nieobecności.
+
+• Potrzebuję szybkiego filtrowania tylko tych uczniów, których frekwencja spadła poniżej 50% (zagrożenie nieklasyfikowaniem).
+
+• Kontrolki WinForms: OpenFileDialog (wczytanie pliku CSV), DataGridView (wyświetlenie przetworzonych danych), ProgressBar lub kolorowanie komórek przy niskiej frekwencji, proste podsumowanie w kontrolkach Label lub GroupBox.
+
+Format pliku i struktura danych (najważniejsze na start!)
+Jaki dokładnie jest format eksportu z e-dziennika? Czy to CSV rozdzielany średnikiem (;), przecinkiem (,), czy plik tekstowy o stałej szerokości/układzie linii?
+
+CSV tylko, polskie znaki ;
+
+Jakie kolumny lub pola występują w pliku? (np. imię i nazwisko / numer z dziennika, klasa, data, godzina/numer lekcji, rodzaj nieobecności: nieusprawiedliwiona, usprawiedliwiona, zwolnienie, spóźnienie).
+
+Imię, nazwisko, klasa, numer z dziennika ale niepotrzebny, frekwencja rozdzielona na dni tygodnia i lekcje na której był nie był, godzina trwa 60min, czyli numer lekcji 
+
+Czy wszystkie nieobecności liczą się tak samo do „najgorszej frekwencji” i „procentu nieobecności”, czy np. usprawiedliwione/zwolnienia traktujemy inaczej?
+
+Wszystkie nieobecności, spóźnienia jako obecność 
+
+Jak liczymy procent nieobecności, skoro w pliku jest lista nieobecności? Czy w pliku jest podana łączna liczba godzin/lekcji w miesiącu, czy mamy ją jakoś wyliczać/podać?
+
+Osobno rozdzielanie to jest, że jest pobierany dzień i to się zlicza z dnia i godziny 
+
+Logika „najgorszej frekwencji” oraz „pierwszych lub ostatnich lekcji”
+Co oznacza „najgorsza frekwencja” w tabeli? Sortowanie od najwyższej liczby/procentu nieobecności, czy jakiś próg (np. poniżej X% frekwencji / top N uczniów)
+
+Poniżej 50% jest nkl, ale w rankingu top 1 ma być 
+
+Jak definiujemy „pierwsze lub ostatnie lekcje”? Czy dla każdego dnia tygodnia plan ma tyle samo lekcji (np. lekcja 1 i lekcja 7/8), czy liczba lekcji w danym dniu może się różnić i trzeba wyznaczać pierwszą/ostatnią lekcję z danych/planu?
+
+Nie jest stała w jednym
+
+
+Czy „zastępstwa” z nazwy tematu mają wpływ na analizę, czy to wątek na kolejne sprinty / zmianę wymagań?
+
+Liczy się jako normalna godzina
+
+Ergonomia i oczekiwania na MVP
+Co w pierwszym sprincie (MVP) musi działać na 100%, a co może poczekać do Sprintu 2 lub 3 (np. eksport raportu, wykresy, filtry)?
+
+Odczyt
+
+Jakie przykładowe (anonimowe) dane testowe możemy dostać do testów wczytywania pliku i wyświetlania wyników?
+
+Przyniesie
+
+Kolorystyka programu, wygląd jak to pan wstępnie widzi?
+
+Od nas zależy, istotne rzeczy trzeba zaznaczyć, np ten nkl czerwonym. Zrobić Jak w dzienniku paseczki obecności jak słupkowe ale poziomo. 
+
+Jak to wyświetla wynik, zapisuje w jakim formacie? Jak to pan widzi?
+
+Wyświetlanie w formie tabelki, bez zapisu, ale tabelkę trzeba umieć filtrować.

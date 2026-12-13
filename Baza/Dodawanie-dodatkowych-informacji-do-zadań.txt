@@ -1,0 +1,7 @@
+Dodawanie czasu trwania
+Dodawanie załączników
+Dodawanie etykiet
+Dodawanie nakładu pracy
+Dodawanie zależności
+Dodawanie notatek
+Dodawanie listy kontrolnej

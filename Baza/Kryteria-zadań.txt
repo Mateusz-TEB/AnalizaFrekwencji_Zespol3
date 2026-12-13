@@ -1,0 +1,12 @@
+Definicja Ukończenia (Definition of Done)
+Zadanie może zostać przesunięte w MS Plannerze do kolumny Gotowe wyłącznie wtedy, gdy spełnia
+jednocześnie wszystkie cztery poniższe warunki:
+1. Separacja warstw: Logika zadania znajduje się w projekcie Core , a formularz WinForms odpowiada
+wyłącznie za interakcję z użytkownikiem.
+2. Pokrycie testami: Do każdej nowej metody obliczeniowej lub przetwarzającej dane istnieje co najmniej
+jeden działający test jednostkowy w projekcie Tests (wzorzec AAA).
+3. Ślad w kontroli wersji: Kod został wypchnięty na GitHuba z konta autora zadania poprzez dedykowaną
+gałąź i scalony przez Pull Request.
+4. Zrozumienie kodu (Weryfikacja AI): Autor zadania potrafi podczas przeglądu wyjaśnić działanie każdej
+linii napisanego przez siebie kodu oraz uzasadnić użyte konstrukcje. Brak umiejętności wyjaśnienia
+kodu lub wrzucenie całego modułu w jednym zbiorczym commicie skutkuje odrzuceniem zadania.

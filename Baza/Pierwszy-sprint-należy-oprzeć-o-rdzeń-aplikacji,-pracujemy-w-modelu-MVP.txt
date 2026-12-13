@@ -1,0 +1,6 @@
+CEL 1 Sprintu:
+Implementacja podstawowych modeli
+danych, zapisu i odczytu pliku lokalnego
+oraz głównego okna aplikacji
+realizującego podstawowy scenariusz
+użytkownika.

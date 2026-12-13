@@ -1,0 +1,3 @@
+0–15 min (Sprint Planning): Wybór zadań z Product Backlogu do kolumny Do zrobienia, wycena ich praco
+15–110 min (Realizacja i Code Review): Praca nad kodem na osobnych gałęziach w systemie Git, pisanie
+110–135 min (Sprint Review i Retrospektywa): Prezentacja działającego przyrostu przed nauczycielem,
