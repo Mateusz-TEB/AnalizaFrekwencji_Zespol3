@@ -19,5 +19,10 @@ namespace Matematyka.WinForms
         {
             using (var okno = new FormFrekwencja()) okno.ShowDialog(this);
         }
+
+        private void ButtonProcentNieobecnosci_Click(object sender, EventArgs e)
+        {
+            using (var okno = new FormProcentNieobecnosci()) okno.ShowDialog(this);
+        }
     }
 }
