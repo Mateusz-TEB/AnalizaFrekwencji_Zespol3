@@ -29,5 +29,10 @@ namespace Matematyka.WinForms
         {
             using (var okno = new FormPierwszeLubOstatnie()) okno.ShowDialog(this);
         }
+
+        private void ButtonFiltr_Click(object sender, EventArgs e)
+        {
+            using (var okno = new FormFiltr()) okno.ShowDialog(this);
+        }
     }
 }
