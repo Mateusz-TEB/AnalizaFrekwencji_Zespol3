@@ -24,5 +24,10 @@ namespace Matematyka.WinForms
         {
             using (var okno = new FormProcentNieobecnosci()) okno.ShowDialog(this);
         }
+
+        private void ButtonPierwszeLubOstatnie_Click(object sender, EventArgs e)
+        {
+            using (var okno = new FormPierwszeLubOstatnie()) okno.ShowDialog(this);
+        }
     }
 }
