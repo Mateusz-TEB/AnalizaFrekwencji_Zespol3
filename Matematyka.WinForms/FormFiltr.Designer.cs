@@ -47,6 +47,7 @@ namespace Matematyka.WinForms
             this.dataGridViewFiltr.Columns.Add("Obecnosci", "Obecności");
             this.dataGridViewFiltr.Columns.Add("Nieobecnosci", "Nieobecności");
             this.dataGridViewFiltr.Columns.Add("Frekwencja", "Frekwencja");
+            this.dataGridViewFiltr.Columns[5].DefaultCellStyle.Format = "0.0";
 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;

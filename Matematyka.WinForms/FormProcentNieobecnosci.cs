@@ -13,6 +13,7 @@ namespace Matematyka.WinForms
         public FormProcentNieobecnosci()
         {
             InitializeComponent();
+            SortowanieKolumn.WlaczSortowanie(dataGridViewNieobecnosci);
         }
 
         public void WczytajDane(List<UczenObecnosci> dane)
@@ -56,9 +57,8 @@ namespace Matematyka.WinForms
                     uczen.Klasa,
                     uczen.NumerZDziennika,
                     wynik.LiczbaNieobecnosci,
-                    wynik.ProcentNieobecnosci.ToString("0.0") + "%",
-                    String.IsNullOrWhiteSpace(wynik.DzienTygodnia) ? "-" : wynik.DzienTygodnia,
-                    wynik.NumerLekcji > 0 ? wynik.NumerLekcji + ". lekcja" : "-");
+                    wynik.ProcentNieobecnosci,
+                    String.IsNullOrWhiteSpace(wynik.DzienTygodnia) ? "-" : wynik.DzienTygodnia);
 
                 DataGridViewRow wiersz = dataGridViewNieobecnosci.Rows[index];
                 wiersz.Cells[4].Style.BackColor = wynik.ProcentNieobecnosci >= 25

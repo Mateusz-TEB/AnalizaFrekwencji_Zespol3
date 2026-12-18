@@ -102,20 +102,24 @@ namespace Matematyka.Core
                 if (uczen.Lekcje == null) continue;
                 foreach (LekcjaObecnosci lekcja in uczen.Lekcje)
                 {
-                    if (!CzyNieobecnosc(lekcja) || lekcja.NumerLekcji <= 0 || String.IsNullOrWhiteSpace(lekcja.Data)) continue;
-                    LekcjaGranice granice;
-                    if (!graniceDni.TryGetValue(lekcja.Data.Trim(), out granice)) continue;
-
-                    bool pierwsza = lekcja.NumerLekcji == granice.Pierwsza;
-                    bool ostatnia = lekcja.NumerLekcji == granice.Ostatnia;
-                    if (!pierwsza && !ostatnia) continue;
+                    if (!CzyNieobecnosc(lekcja) || String.IsNullOrWhiteSpace(lekcja.Data)) continue;
 
                     string dzien = PobierzDzienTygodnia(lekcja.Data);
                     if (String.IsNullOrWhiteSpace(dzien)) continue;
 
                     liczbyDni[dzien] = PobierzLiczbe(liczbyDni, dzien) + 1;
-                    if (pierwsza) liczbyPierwszych[dzien] = PobierzLiczbe(liczbyPierwszych, dzien) + 1;
-                    if (ostatnia) liczbyOstatnich[dzien] = PobierzLiczbe(liczbyOstatnich, dzien) + 1;
+
+                    if (lekcja.NumerLekcji > 0)
+                    {
+                        LekcjaGranice granice;
+                        if (graniceDni.TryGetValue(lekcja.Data.Trim(), out granice))
+                        {
+                            bool pierwsza = lekcja.NumerLekcji == granice.Pierwsza;
+                            bool ostatnia = lekcja.NumerLekcji == granice.Ostatnia;
+                            if (pierwsza) liczbyPierwszych[dzien] = PobierzLiczbe(liczbyPierwszych, dzien) + 1;
+                            if (ostatnia) liczbyOstatnich[dzien] = PobierzLiczbe(liczbyOstatnich, dzien) + 1;
+                        }
+                    }
                 }
             }
 

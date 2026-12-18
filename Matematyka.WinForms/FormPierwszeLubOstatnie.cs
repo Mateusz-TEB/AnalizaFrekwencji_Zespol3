@@ -12,6 +12,7 @@ namespace Matematyka.WinForms
         public FormPierwszeLubOstatnie()
         {
             InitializeComponent();
+            SortowanieKolumn.WlaczSortowanie(dataGridViewPierwszeLubOstatnie);
         }
 
         public void WczytajDane(List<UczenObecnosci> dane)
@@ -52,9 +53,7 @@ namespace Matematyka.WinForms
                 dataGridViewPierwszeLubOstatnie.Rows.Add(
                     wynik.Klasa,
                     String.IsNullOrWhiteSpace(wynik.DzienTygodnia) ? "Brak danych" : wynik.DzienTygodnia,
-                    wynik.LiczbaNieobecnosci,
-                    wynik.LiczbaPierwszychLekcji,
-                    wynik.LiczbaOstatnichLekcji);
+                    wynik.LiczbaNieobecnosci);
             }
 
             labelPodsumowanie.Text = wyniki.Count == 0

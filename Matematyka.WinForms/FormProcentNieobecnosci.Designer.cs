@@ -47,7 +47,7 @@ namespace Matematyka.WinForms
             this.dataGridViewNieobecnosci.Columns.Add("Nieobecnosci", "Nieobecności");
             this.dataGridViewNieobecnosci.Columns.Add("Procent", "Procent nieobecności");
             this.dataGridViewNieobecnosci.Columns.Add("Dzien", "Najwięcej nieobecności: dzień");
-            this.dataGridViewNieobecnosci.Columns.Add("Lekcja", "Najwięcej nieobecności: lekcja");
+            this.dataGridViewNieobecnosci.Columns[4].DefaultCellStyle.Format = "0.0";
 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;

@@ -36,6 +36,19 @@ namespace Matematyka.Tests
         }
 
         [TestMethod]
+        public void Analizuj_SpoznienieNieJestNieobecnoscia()
+        {
+            var uczen = new UczenObecnosci();
+            uczen.Lekcje.Add(new LekcjaObecnosci { Data = "2026-09-03", Status = StatusObecnosci.Obecny });
+
+            WynikNieobecnosci wynik = new ProcentNieobecnosci().Analizuj(uczen);
+
+            Assert.AreEqual(0.0, wynik.ProcentNieobecnosci);
+            Assert.AreEqual(0, wynik.LiczbaNieobecnosci);
+            Assert.AreEqual(1, wynik.LiczbaZnanychLekcji);
+        }
+
+        [TestMethod]
         public void Analizuj_BrakNieobecnosciNiePodajeMaksimum()
         {
             var uczen = new UczenObecnosci();

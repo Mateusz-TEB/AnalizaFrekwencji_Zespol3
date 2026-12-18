@@ -36,9 +36,7 @@ namespace Matematyka.WinForms
             this.dataGridViewPierwszeLubOstatnie.Size = new System.Drawing.Size(860, 394);
             this.dataGridViewPierwszeLubOstatnie.Columns.Add("Klasa", "Klasa");
             this.dataGridViewPierwszeLubOstatnie.Columns.Add("Dzien", "Najczęściej opuszczany dzień");
-            this.dataGridViewPierwszeLubOstatnie.Columns.Add("Nieobecnosci", "Nieobecności");
-            this.dataGridViewPierwszeLubOstatnie.Columns.Add("Pierwsza", "Pierwsza lekcja");
-            this.dataGridViewPierwszeLubOstatnie.Columns.Add("Ostatnia", "Ostatnia lekcja");
+            this.dataGridViewPierwszeLubOstatnie.Columns.Add("Nieobecnosci", "Nieobecności w tym dniu");
 
             this.labelPodsumowanie.Location = new System.Drawing.Point(210, 18);
             this.labelPodsumowanie.Name = "labelPodsumowanie";
@@ -54,7 +52,7 @@ namespace Matematyka.WinForms
             this.Controls.Add(this.labelPodsumowanie);
             this.Name = "FormPierwszeLubOstatnie";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
-            this.Text = "Pierwsze lub ostatnie lekcje";
+            this.Text = "Najczęściej opuszczany dzień";
             ((System.ComponentModel.ISupportInitialize)(this.dataGridViewPierwszeLubOstatnie)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
