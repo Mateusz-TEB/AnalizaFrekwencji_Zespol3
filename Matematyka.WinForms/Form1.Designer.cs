@@ -40,7 +40,7 @@
             this.buttonPierwszeLubOstatnie.Location = new System.Drawing.Point(260, 375);
             this.buttonPierwszeLubOstatnie.Name = "buttonPierwszeLubOstatnie";
             this.buttonPierwszeLubOstatnie.Size = new System.Drawing.Size(280, 48);
-            this.buttonPierwszeLubOstatnie.Text = "Pierwsze lub ostatnie lekcje";
+            this.buttonPierwszeLubOstatnie.Text = "Najczęściej opuszczany dzień";
             this.buttonPierwszeLubOstatnie.Click += new System.EventHandler(this.ButtonPierwszeLubOstatnie_Click);
 
             this.buttonFiltr.Location = new System.Drawing.Point(260, 435);

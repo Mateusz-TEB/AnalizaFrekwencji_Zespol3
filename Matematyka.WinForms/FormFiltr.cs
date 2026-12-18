@@ -13,6 +13,7 @@ namespace Matematyka.WinForms
         public FormFiltr()
         {
             InitializeComponent();
+            SortowanieKolumn.WlaczSortowanie(dataGridViewFiltr);
         }
 
         public void WczytajDane(List<UczenObecnosci> dane)
@@ -56,7 +57,7 @@ namespace Matematyka.WinForms
                     uczen.NumerZDziennika,
                     uczen.LiczbaObecnosci,
                     uczen.LiczbaNieobecnosci,
-                    uczen.ProcentFrekwencji.ToString("0.0") + "%");
+                    uczen.ProcentFrekwencji);
 
                 dataGridViewFiltr.Rows[index].DefaultCellStyle.BackColor = Color.LightCoral;
             }

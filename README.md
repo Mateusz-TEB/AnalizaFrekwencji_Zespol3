@@ -8,4 +8,4 @@ Zad 4 - Maksim
 
 Zad 5 - Adam
 
-Zad 6 - Samuel
+Zad 6 - Mykyta

@@ -13,6 +13,7 @@ namespace Matematyka.WinForms
         public FormTabelka()
         {
             InitializeComponent();
+            SortowanieKolumn.WlaczSortowanie(dataGridView1);
         }
 
         private void buttonOtworz_Click(object sender, EventArgs e)

@@ -79,8 +79,13 @@ namespace Matematyka.Core
         }
     }
 
+    /// <summary>
+    /// Wczytuje dane frekwencji z pliku CSV i zamienia je na obiekty uczniów z lekcjami.
+    /// </summary>
     public sealed class Wczytywanie
     {
+        /// <summary>Wczytuje i parsuje plik CSV z zapisami obecności.</summary>
+        /// <param name="sciezka">Pełna ścieżka do pliku CSV.</param>
         public List<UczenObecnosci> Wczytaj(string sciezka)
         {
             if (String.IsNullOrWhiteSpace(sciezka)) throw new ArgumentException("Nie podano ścieżki pliku.", "sciezka");
@@ -91,11 +96,19 @@ namespace Matematyka.Core
             return ParsujCsv(tresc);
         }
 
+        /// <summary>Wczytuje plik CSV, gdy nazwa metody ma być bardziej opisowa.</summary>
         public List<UczenObecnosci> WczytajPlik(string sciezka)
         {
             return Wczytaj(sciezka);
         }
 
+        /// <summary>Wczytuje dane frekwencji bezpośrednio z tekstu CSV.</summary>
+        public List<UczenObecnosci> WczytajDaneFrekwencji(string trescCsv)
+        {
+            return ParsujCsv(trescCsv);
+        }
+
+        /// <summary>Przetwarza tekst CSV na listę uczniów i ich zapisów.</summary>
         public List<UczenObecnosci> ParsujCsv(string tresc)
         {
             var wynik = new List<UczenObecnosci>();
@@ -119,7 +132,7 @@ namespace Matematyka.Core
             int kolumnaImie = ZnajdzKolumnę(naglowki, new[] { "imię", "imie", "uczennica/uczeń", "uczeń", "uczen", "uczniowie" });
             int kolumnaNazwisko = ZnajdzKolumnę(naglowki, new[] { "nazwisko" });
             int kolumnaKlasa = ZnajdzKolumnę(naglowki, new[] { "klasa", "oddział", "oddzial" });
-            int kolumnaNumer = ZnajdzKolumnę(naglowki, new[] { "numer z dziennika", "numer dziennika", "nr", "lp" });
+            int kolumnaNumer = ZnajdzKolumnę(naglowki, new[] { "numer z dziennika", "numer dziennika", "nrdziennika", "nr dziennika", "nr", "lp" });
 
             for (int i = naglowekIndex + 1; i < wiersze.Count; i++)
             {
@@ -185,14 +198,17 @@ namespace Matematyka.Core
             return wynik;
         }
 
+        /// <summary>
+        /// Rozpoznaje skróty CSV. Spóźnienie ("sp") jest liczone jako obecność.
+        /// </summary>
         public static StatusObecnosci RozpoznajStatus(string wartosc)
         {
             if (String.IsNullOrWhiteSpace(wartosc)) return StatusObecnosci.Nieznany;
             string v = UnikodNazwa(wartosc);
 
-            if (v == "u" || v.IndexOf("uspraw") >= 0 || v.IndexOf("zwoln") >= 0) return StatusObecnosci.NieobecnyUsprawiedliwiony;
+            if (v == "u" || v == "zw" || v.IndexOf("uspraw") >= 0 || v.IndexOf("zwoln") >= 0) return StatusObecnosci.NieobecnyUsprawiedliwiony;
             if (v == "nb" || v == "n" || v == "-" || v == "0" || v.IndexOf("nieobec") >= 0 || v == "x") return StatusObecnosci.Nieobecny;
-            if (v == "+" || v == "o" || v == "ob" || v == "1" || v.IndexOf("obecn") >= 0) return StatusObecnosci.Obecny;
+            if (v == "+" || v == "o" || v == "ob" || v == "sp" || v == "1" || v.IndexOf("obecn") >= 0 || v.IndexOf("spozn") >= 0) return StatusObecnosci.Obecny;
             return StatusObecnosci.Nieznany;
         }
 
@@ -287,6 +303,9 @@ namespace Matematyka.Core
 
         private static int WyodrebnijNumerLekcji(string naglowek)
         {
+            // W nowym CSV nagłówki są datami; nie przypisujemy im numeru lekcji.
+            if (Regex.IsMatch(naglowek, @"\d{4}[./-]\d{1,2}[./-]\d{1,2}")) return 0;
+
             Match lekcja = Regex.Match(naglowek, @"lekcj[a-z]*\s*(\d+)", RegexOptions.IgnoreCase);
             int numer;
             if (lekcja.Success && Int32.TryParse(lekcja.Groups[1].Value, out numer)) return numer;

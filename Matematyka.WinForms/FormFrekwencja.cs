@@ -13,6 +13,7 @@ namespace Matematyka.WinForms
         public FormFrekwencja()
         {
             InitializeComponent();
+            SortowanieKolumn.WlaczSortowanie(dataGridViewFrekwencja);
         }
 
         public void WczytajDane(List<UczenObecnosci> dane)
@@ -55,7 +56,7 @@ namespace Matematyka.WinForms
                     uczen.Klasa,
                     uczen.NumerZDziennika,
                     uczen.LiczbaNieobecnosci,
-                    uczen.ProcentFrekwencji.ToString("0.0") + "%");
+                    uczen.ProcentFrekwencji);
 
                 DataGridViewRow wiersz = dataGridViewFrekwencja.Rows[index];
                 wiersz.Cells[4].Style.BackColor = uczen.ProcentFrekwencji < 75
@@ -81,7 +82,7 @@ namespace Matematyka.WinForms
             {
                 int index = dataGridViewFrekwencja.Rows.Add(
                     uczen.PelneNazwisko, uczen.Klasa, uczen.NumerZDziennika,
-                    uczen.LiczbaNieobecnosci, uczen.ProcentFrekwencji.ToString("0.0") + "%");
+                    uczen.LiczbaNieobecnosci, uczen.ProcentFrekwencji);
                 dataGridViewFrekwencja.Rows[index].Cells[4].Style.BackColor =
                     uczen.ProcentFrekwencji < 75 ? Color.LightCoral : uczen.ProcentFrekwencji < 90 ? Color.Khaki : Color.White;
             }

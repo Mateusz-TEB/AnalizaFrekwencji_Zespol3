@@ -31,6 +31,25 @@ namespace Matematyka.Tests
         }
 
         [TestMethod]
+        public void Analizuj_NowyCSVZliczaNieobecnosciWDniachBezNumerowLekcji()
+        {
+            var uczniowie = new List<UczenObecnosci>
+            {
+                UtworzUczen("Anna", "A", "3B",
+                    UtworzLekcja("2026-09-03", 0, StatusObecnosci.Nieobecny),
+                    UtworzLekcja("2026-09-07", 0, StatusObecnosci.Nieobecny)),
+                UtworzUczen("Jan", "B", "3B",
+                    UtworzLekcja("2026-09-03", 0, StatusObecnosci.Obecny),
+                    UtworzLekcja("2026-09-07", 0, StatusObecnosci.Nieobecny))
+            };
+
+            WynikPierwszeLubOstatnie wynik = new PierwszeLubOstatnie().PobierzNajczestszyDzien(uczniowie, "3B");
+
+            Assert.AreEqual("Poniedziałek", wynik.DzienTygodnia);
+            Assert.AreEqual(2, wynik.LiczbaNieobecnosci);
+        }
+
+        [TestMethod]
         public void Analizuj_BrakNieobecnosciPodajePustyDzien()
         {
             var uczniowie = new List<UczenObecnosci>
